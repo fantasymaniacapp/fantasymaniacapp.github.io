@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fantasy Maniac</title>
+<meta name="claude:search" content="One-page intro site for Fantasy Maniac, a fantasy basketball app in private beta. Orange poster-style landing page with app design mock-ups, a list of features, how Yahoo league data is used, a privacy notice and contact.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fantasy Maniac estimates how your Yahoo fantasy basketball week will end, category by category. Private beta, in development.">
+<meta name="theme-color" content="#f26b1d">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-Regular.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:800;font-display:swap;src:url(fonts/inter-display-extrabold.woff2) format("woff2")}
+:root{color-scheme:light;--orange:#f26b1d;--ink:#161a20;--soft:#4c545f;--pale:#ffe9db;--line:#d9dce0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2{font:800 clamp(2rem,4.2vw,3.25rem)/1.05 "Inter Display",Inter,system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:1.125rem;font-weight:600;line-height:1.3}
+b,strong,dt{font-weight:600}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.in{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
+
+.hero{background:var(--orange);position:relative;overflow:hidden}
+.seams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative}
+header{display:flex;align-items:center;gap:12px;padding-block:20px;font-weight:600;font-size:1.125rem}
+header img{width:52px}
+nav{margin-left:auto;display:flex;gap:24px;font-size:1rem}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.open .say{padding-block:40px 72px}
+.open p{font-size:1.1875rem;max-width:33em;margin-top:22px}
+.open .state{display:inline-block;margin-top:28px;background:var(--ink);color:#fff;font-weight:600;font-size:1rem;padding:12px 18px;border-radius:8px}
+.open .note{text-wrap:balance;font-size:.9375rem;margin-top:14px}
+.phones{display:flex;justify-content:center;gap:24px;align-self:end;height:min(600px,50vw)}
+.phones img{width:min(290px,46%);align-self:flex-start}
+.phones img+img{margin-top:64px}
+
+.shots{padding-block:clamp(56px,7vw,96px)}
+.lead{max-width:44em}
+.lead p{margin-top:16px;color:var(--soft)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+.row h3{font:800 1.75rem/1.12 "Inter Display",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.row p{margin-top:12px;max-width:34em}
+.row figure{background:var(--pale);padding:clamp(16px,3vw,36px);border-radius:14px}
+.row figure img{width:100%;border-radius:8px}
+figcaption{margin-top:12px;font-size:.875rem;color:var(--soft)}
+
+.more{background:var(--pale);padding-block:clamp(56px,7vw,88px)}
+.more ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
+.more li p{margin-top:6px;font-size:1rem}
+
+.data{padding-block:clamp(56px,7vw,96px)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px)}
+.two+.two{margin-top:clamp(56px,7vw,88px)}
+dl>div{padding-block:18px;border-top:1px solid var(--line)}
+dl>div:last-child{border-bottom:1px solid var(--line)}
+dd{margin-top:4px;max-width:42em;color:var(--soft)}
+.when{margin-top:14px;color:var(--soft);font-size:1rem}
+
+.contact{background:var(--orange);padding-block:clamp(48px,6vw,80px)}
+.contact p{margin-top:14px;font-size:1.1875rem;max-width:36em}
+.mail{overflow-wrap:anywhere;font-weight:600}
+footer{background:var(--ink);color:#e6e8eb;padding-block:28px;font-size:.9375rem}
+footer p+p{margin-top:6px}
+
+@media(max-width:900px){.more ul{grid-template-columns:repeat(2,minmax(0,1fr))}.row,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.open{grid-template-columns:minmax(0,1fr);gap:0}.open .say{padding-block:24px 40px}
+.phones{height:112vw;max-height:560px;gap:16px}.phones img{width:48%}.phones img+img{margin-top:36px}
+nav{gap:18px}header{font-size:1rem;gap:8px}header img{width:42px}
+.row figure img{width:min(300px,100%);margin-inline:auto}figcaption{text-align:center}}
+@media(max-width:430px){.more ul{grid-template-columns:minmax(0,1fr);gap:24px}nav a:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <svg class="seams" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#dc5a10" stroke-width="26"><path d="M1190-40V800M868 420H1640M760-40Q980 380 760 800M1620-40Q1400 380 1620 800"/></g>
+  </svg>
+  <div class="in">
+    <header>
+      <img src="img/logo.svg" alt="" width="52" height="36"><span>Fantasy Maniac</span>
+      <nav><a href="#app">The app</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
+    </header>
+    <main class="open">
+      <div class="say">
+        <h1>See how your week will end, and which move changes it</h1>
+        <p>Fantasy Maniac is a web app for people who play Yahoo fantasy basketball. It reads your head-to-head, 9-category leagues, estimates the final score of your matchup and shows what adding or dropping a player would do to it.</p>
+        <span class="state">Private beta, in development</span>
+        <p class="note">The app pictures on this page are design mock-ups with invented data.</p>
+      </div>
+      <div class="phones">
+        <img src="img/phone-home.webp" width="640" height="1365" alt="Design mock-up of the home screen: three leagues, each with its score now and its estimated final score">
+        <img src="img/phone-estimate.webp" width="640" height="1365" alt="Design mock-up of the matchup estimate: nine categories with estimated totals for both teams">
+      </div>
+    </main>
+  </div>
+</div>
+
+<section class="shots" id="app"><div class="in">
+  <div class="lead">
+    <h2>One page for each of your leagues</h2>
+    <p>These pictures are design mock-ups. The leagues, teams, scores and schedules in them are made up, and the finished app may look different.</p>
+  </div>
+
+  <div class="row">
+    <div><h3>Estimate the final result</h3>
+      <p>The estimate adds each player’s recent averages, multiplied by the games they have left, to the current totals. Categories that a few games could still flip get an exclamation mark.</p>
+      <p>From there you can try a free agent or waiver player and compare all nine categories before and after the move.</p></div>
+    <figure><picture><source media="(max-width:700px)" srcset="img/phone-estimate.webp"><img loading="lazy" src="img/estimate.webp" alt="Matchup estimate with the score now, the estimated score and nine categories"></picture><figcaption>Design mock-up, invented data</figcaption></figure>
+  </div>
+
+  <div class="row">
+    <div><h3>Compare yourself with the whole league</h3>
+      <p>One table shows how your week would have gone against every other team, both now and at the estimated end of the week. Past and future weeks are a tap away.</p></div>
+    <figure><picture><source media="(max-width:700px)" srcset="img/phone-compare.webp"><img loading="lazy" src="img/compare.webp" alt="Table comparing one team with every other team in the league"></picture><figcaption>Design mock-up, invented data</figcaption></figure>
+  </div>
+
+  <div class="row">
+    <div><h3>Plan around the schedule</h3>
+      <p>The grid counts every NBA team’s games in each of your league’s matchup weeks, with your playoff weeks marked. A second view shows the current week day by day.</p></div>
+    <figure><picture><source media="(max-width:700px)" srcset="img/phone-schedule.webp"><img loading="lazy" src="img/schedule.webp" alt="Schedule grid with the number of games per team and week"></picture><figcaption>Design mock-up, invented data</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="more"><div class="in">
+  <h2>Also planned for the beta</h2>
+  <ul>
+    <li><h3>Current matchup</h3><p>The category score so far, with a day-by-day view of each category.</p></li>
+    <li><h3>Team progress</h3><p>Where each team ranked in every category, week by week.</p></li>
+    <li><h3>Trade analyzer</h3><p>What a trade between two teams would change for both of them.</p></li>
+    <li><h3>Player pages</h3><p>Recent averages, minutes, injury status and upcoming games.</p></li>
+  </ul>
+</div></section>
+
+<section class="data"><div class="in">
+  <div class="two">
+    <h2>How it uses Yahoo data</h2>
+    <dl>
+      <div><dt>Read-only</dt><dd>The app only needs read access. It will not change rosters, add or drop players, or propose trades. You make every move yourself on Yahoo.</dd></div>
+      <div><dt>What it reads</dt><dd>Your NBA fantasy leagues and their settings, teams, rosters, matchups, standings, player statistics and status, and available players.</dd></div>
+      <div><dt>Who can use it</dt><dd>The private beta is limited to its developer’s own leagues. It is not open to the public and there is no sign-up yet.</dd></div>
+    </dl>
+  </div>
+
+  <div class="two" id="privacy">
+    <div><h2>Privacy</h2><p class="when">Last updated December 27, 2026</p></div>
+    <dl>
+      <div><dt>This website</dt><dd>This page sets no cookies and has no analytics, ads or forms. It is hosted on GitHub Pages, and GitHub may log technical data such as your IP address. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</dd></div>
+      <div><dt>Signing in to the app</dt><dd>You will sign in on Yahoo’s own page. The app will never see your Yahoo password.</dd></div>
+      <div><dt>League data</dt><dd>The app will use it only to show you your own league analysis. It will not be sold or used for advertising, and it will be stored only as Yahoo’s terms allow.</dd></div>
+      <div><dt>Your choices</dt><dd>You will be able to remove the app’s access from your Yahoo account, and to ask for your data to be deleted by writing to the address below.</dd></div>
+      <div><dt>Changes</dt><dd>This notice will be updated before the app opens to anyone else.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="in">
+  <h2>Contact</h2>
+  <p>Fantasy Maniac is a personal project by an independent developer. For questions about the app or your data, write to <a class="mail" href="mailto:fantasymaniacapp@gmail.com">fantasymaniacapp@gmail.com</a></p>
+</div></section>
+
+<footer><div class="in">
+  <p>Fantasy Maniac is a working title.</p>
+  <p>Not affiliated with, endorsed or sponsored by Yahoo or the NBA. Yahoo and NBA are trademarks of their respective owners.</p>
+</div></footer>
+
+</body>
+</html>
